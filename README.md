@@ -1,3 +1,9 @@
+<p align="center">
+  <img src="https://img.shields.io/badge/Claude%20Code-Skill-5A4FCF?style=for-the-badge" alt="Claude Code Skill badge">
+  <img src="https://img.shields.io/badge/No%20API%20Key%20Needed-success?style=for-the-badge" alt="No API key needed badge">
+  <img src="https://img.shields.io/badge/License-MIT-blue?style=for-the-badge" alt="MIT License badge">
+</p>
+
 # Search Console Quick Wins
 
 A [Claude Code](https://claude.com/claude-code) skill that turns your
@@ -35,6 +41,22 @@ actually served. Both were cheap, specific, high-confidence fixes once
 the data made them visible. This skill is that workflow, written down
 so it's repeatable on any site.
 
+## Is this for me?
+
+**Yes, if you already use Claude Code day to day, even if you're not a
+developer.** There's no coding involved in installing or running this:
+no API key to generate, no Google Cloud project to set up, no config
+file to edit. The whole install is copy-pasting two terminal commands,
+and using it afterward is just asking Claude Code a plain-English
+question.
+
+The one real requirement is the [Claude in Chrome](https://chromewebstore.google.com)
+browser extension (install it like any other Chrome extension) and
+being signed into a Google account in that Chrome that has access to
+the Search Console property you want to look at. If you can already
+open search.google.com/search-console yourself and see your site's
+data, you meet the bar.
+
 ## Why no API key, OAuth, or Google Cloud setup
 
 Most Search Console tooling requires registering a Google Cloud
@@ -53,34 +75,61 @@ Search Console API is the right tool for the job, not this.
 
 ## Requirements
 
-1. **Claude Code**, with the **Claude in Chrome** extension installed
-   and enabled.
-2. **A Google account signed into that Chrome profile** with at least
+1. **Claude Code**, installed and working.
+2. **The Claude in Chrome browser extension**, installed and enabled.
+3. **A Google account signed into that Chrome profile** with at least
    Restricted access to the Search Console property for the site you
    want to audit.
-3. *(Optional)* **The site's source checked out locally**, only needed
+4. *(Optional)* **The site's source checked out locally**, only needed
    if you want the skill to implement fixes itself rather than just
    produce a report.
 
-## Installing it
+## Installing it (step by step, from the terminal)
 
-Claude Code skills are just a folder. Clone this repo, then copy it
-into either:
+Claude Code skills are just a folder that Claude Code watches. Here is
+the full install, start to finish:
 
-- `~/.claude/skills/search-console-quick-wins/` to make it available
-  in every project, or
-- `<your-project>/.claude/skills/search-console-quick-wins/` to scope
-  it to one project.
+**1. Clone this repository.**
 
 ```bash
 git clone https://github.com/heighterses/search-console-quick-wins.git
-cp -r search-console-quick-wins ~/.claude/skills/
 ```
+
+**2. Copy the skill into your personal skills folder**, so it's
+available in every project:
+
+```bash
+mkdir -p ~/.claude/skills
+cp -R search-console-quick-wins ~/.claude/skills/
+```
+
+Prefer it scoped to a single project instead? Copy it into that
+project's `.claude/skills/` folder instead of `~/.claude/skills/`.
+
+**3. Open (or return to) a Claude Code session.** Claude Code watches
+the skills folder while it's running, so you usually don't need to
+restart anything. If the skill doesn't show up right away, run:
+
+```
+/reload-skills
+```
+
+**4. Confirm it installed.** Inside a Claude Code session, run:
+
+```
+/skills
+```
+
+and look for `search-console-quick-wins` in the list. You can also run
+`/skill-doctor` for more detail on any installed skill.
+
+That's the entire install. No build step, no dependencies to download,
+no key to paste anywhere.
 
 ## Using it
 
-Just ask, in plain language, inside a Claude Code session that has
-Claude in Chrome available:
+Once it's installed, just ask, in plain language, inside a Claude Code
+session that has Claude in Chrome available:
 
 > "Can you look at Search Console for example.com and find any quick
 > SEO wins?"
@@ -105,6 +154,13 @@ conversation and whatever report file you ask it to write. If you're
 filing a bug report about this skill, please don't paste real traffic
 numbers or your domain alongside sensitive business context into a
 public issue. Describe the problem in general terms instead.
+
+## Contributing
+
+Issues and pull requests are welcome. If you run this on your own site
+and it misbehaves or misreads the Search Console UI (Google changes
+that UI from time to time), a short description of what it got wrong
+is more useful than a screenshot with real traffic data in it.
 
 ## License
 
