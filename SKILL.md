@@ -80,16 +80,32 @@ year or more.
 ## Step 3 - Find pages where Google shows it but nobody clicks
 
 Switch to the **Pages** tab of the same report, sorted by impressions
-descending. Look for pages with meaningfully high impressions relative
-to the rest of the site, but zero or near-zero clicks. This single
-view is usually the fastest way to the best findings: a page with
-hundreds of impressions and 0 clicks is Google actively telling you
-"I think this page is relevant," which is a much stronger signal than
-anything you could infer from the page's content alone.
+descending. Before reading the table, check the **Average CTR** and
+**Average position** boxes above the chart (next to Total clicks/Total
+impressions) - they're unchecked by default, and without them the
+table only shows clicks and impressions, not the CTR or position
+numbers you need for step 5. This is easy to miss and costs real time
+rediscovering it if you skip it.
+
+Look for pages with meaningfully high impressions relative to the rest
+of the site, but zero or near-zero clicks. This single view is usually
+the fastest way to the best findings: a page with hundreds of
+impressions and 0 clicks is Google actively telling you "I think this
+page is relevant," which is a much stronger signal than anything you
+could infer from the page's content alone.
 
 Don't stop at the top of the list once you've confirmed the data loaded.
 Scan at least the top 20-30 rows, since a smaller site's single best
 opportunity is sometimes the 8th or 12th row, not the 1st.
+
+A practical note on reading the numbers: this report is a single-page
+app, and `get_page_text` can occasionally return a stale snapshot from
+before your last click or filter change rather than what's currently
+on screen - it's usually right, but when a number looks off, or right
+after you've just changed a filter, date range, or tab, take a
+screenshot and read the real figures off that instead of trusting text
+extraction blindly. Treat the screenshot as the source of truth for any
+number that ends up in the report.
 
 ## Step 4 - Drill into the queries behind each flagged page
 
@@ -100,6 +116,29 @@ close variants of the same underlying question ("knee pain when
 sitting," "knee pain while sitting," "why does my knee hurt when I
 sit," and so on). Note the phrasing people actually use; you'll need it
 word-for-word in step 6, not paraphrased.
+
+The click itself is sometimes less reliable than it looks: clicking a
+row can shift the layout, reset scroll position, or land you somewhere
+slightly different than intended, especially right after a filter was
+just applied or cleared. Take a screenshot after clicking to confirm
+you're actually looking at the filtered Queries tab for the page you
+meant, rather than chaining several blind clicks in a row.
+
+**Check whether the same query shows up as a top driver on more than
+one page** before concluding anything about either page. A query (most
+often the brand name itself) can legitimately drive impressions on
+several different pages at once - the homepage, plus an About or
+Contact page Google is showing as a secondary result underneath it.
+When that happens, the secondary page's CTR for that query is
+naturally close to zero (searchers already clicked the homepage above
+it and don't need the second link too), and that is not a real snippet
+problem worth fixing - it's completely normal sitelink-style behavior.
+Compare the same query's stats across each page it appears on (filter
+by query instead of by page, or check each page's Queries tab for that
+query) before flagging a page as a CTR failure. This is one of the most
+valuable distinctions to get right, since mistaking brand-query
+dilution for five separate broken pages wastes a lot of effort chasing
+fixes that were never needed.
 
 ## Step 5 - Score what you find, don't just eyeball it
 
@@ -235,7 +274,11 @@ rather than a real gap, pages you didn't have time to check deeply>
 If a previous dated report exists for the same domain, open it and note
 in the Summary which past findings improved, which didn't move, and
 which are new this run - that comparison is often more valuable to the
-user than the current snapshot alone.
+user than the current snapshot alone. If there's no repo available to
+check for a previous report (or this is simply the first run), say so
+plainly in the Summary rather than silently skipping the comparison -
+the user should know this is a baseline, not be left wondering why it
+wasn't mentioned.
 
 ## Safety and privacy
 

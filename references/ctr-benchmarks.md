@@ -60,3 +60,21 @@ fixes:
   of how good the snippet is. Fixing the snippet alone won't help much;
   the page needs stronger, more directly-matching content and possibly
   more internal links pointing at it before CTR fixes will matter.
+
+## Watch for small-sample noise, not just small opportunity size
+
+A row with 0 actual clicks is only meaningful once the impression count
+is large enough that 0 clicks would be surprising. At 10 impressions
+and a 7% benchmark CTR, the "expected" click count is under 1 - getting
+0 clicks there is ordinary variance, not evidence of a broken snippet.
+As a rough guide, don't treat a 0%-CTR row as a real finding on its own
+unless impressions are comfortably above the point where the benchmark
+CTR would predict at least 2-3 expected clicks (roughly 30+ impressions
+at a 7-8% benchmark, more at lower benchmark CTRs for deeper positions).
+Below that, it's fine to mention the pattern in passing if several such
+rows point the same direction, but don't rank it as a priority finding
+or build a specific-cause theory (a missing rich snippet, a broken
+badge, anything you haven't actually verified) around a handful of
+single-digit-impression rows - say plainly that the sample is too thin
+to draw a conclusion from, rather than presenting a guess as a
+diagnosis.
